@@ -1,0 +1,81 @@
+local player = game.Players.LocalPlayer
+
+-- GUI
+local gui = Instance.new("ScreenGui", player.PlayerGui)
+
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 300, 0, 350)
+frame.Position = UDim2.new(0.5, -150, 0.5, -175)
+frame.BackgroundColor3 = Color3.fromRGB(25,25,25)
+frame.BorderSizePixel = 0
+
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1,0,0,40)
+title.Text = "TORIX MENU"
+title.TextColor3 = Color3.new(1,1,1)
+title.BackgroundTransparency = 1
+title.TextScaled = true
+
+-- FUNCIÓN PARA CREAR BOTONES
+local function createButton(text, posY)
+    local btn = Instance.new("TextButton", frame)
+    btn.Size = UDim2.new(1, -20, 0, 45)
+    btn.Position = UDim2.new(0, 10, 0, posY)
+    btn.Text = text
+    btn.TextScaled = true
+    btn.BackgroundColor3 = Color3.fromRGB(40,40,40)
+    btn.TextColor3 = Color3.new(1,1,1)
+    return btn
+end
+
+-- BOTONES
+local speedBtn = createButton("⚡ SPEED", 60)
+local jumpBtn = createButton("🦘 SALTO ALTO", 115)
+local tpBtn = createButton("🏠 TP A BASE", 170)
+local espBtn = createButton("👁️ VER JUGADORES", 225)
+local closeBtn = createButton("❌ CERRAR", 280)
+
+-- FUNCIONES
+
+speedBtn.MouseButton1Click:Connect(function()
+    local hum = player.Character:FindFirstChild("Humanoid")
+    if hum then
+        hum.WalkSpeed = 50
+    end
+end)
+
+jumpBtn.MouseButton1Click:Connect(function()
+    local hum = player.Character:FindFirstChild("Humanoid")
+    if hum then
+        hum.JumpPower = 120
+    end
+end)
+
+tpBtn.MouseButton1Click:Connect(function()
+    local bases = workspace:FindFirstChild("Bases")
+    if not bases then return end
+
+    local base = bases:FindFirstChild(player.Name)
+    if not base then return end
+
+    local part = base:FindFirstChild("BasePart")
+    if not part then return end
+
+    local root = player.Character:FindFirstChild("HumanoidRootPart")
+    if root then
+        root.CFrame = part.CFrame + Vector3.new(0,5,0)
+    end
+end)
+
+espBtn.MouseButton1Click:Connect(function()
+    for _,plr in pairs(game.Players:GetPlayers()) do
+        if plr.Character and not plr.Character:FindFirstChild("Highlight") then
+            local h = Instance.new("Highlight")
+            h.Parent = plr.Character
+        end
+    end
+end)
+
+closeBtn.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
